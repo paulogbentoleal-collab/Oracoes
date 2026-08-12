@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<meta name="theme-color" content="#2C3564">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Guia de Oração">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232C3564'/%3E%3Ctext x='50' y='68' font-size='60' text-anchor='middle' fill='%23E8C87E'%3E%E2%9C%9D%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%232C3564'/%3E%3Ctext x='50' y='68' font-size='60' text-anchor='middle' fill='%23E8C87E'%3E%E2%9C%9D%3C/text%3E%3C/svg%3E">
+<title>Guia de Oração Diária</title>
+<style>
+  :root{
+    --paper: #FAF6EC;
+    --paper-edge: #EFE6D4;
+    --ink: #3A3229;
+    --ink-soft: #6B5F50;
+    --morning-a: #F7D9A0;
+    --morning-b: #EE9B57;
+    --dusk-a: #E3A088;
+    --dusk-b: #9C5468;
+    --night-a: #2C3564;
+    --night-b: #10132A;
+    --gold: #C9973F;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height:1.55;
+    padding-bottom:60px;
+  }
+  header.hero{
+    padding:38px 24px 30px;
+    text-align:center;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,255,255,0.25), transparent 60%),
+      linear-gradient(135deg, var(--night-b), var(--night-a) 45%, var(--dusk-b) 75%, var(--morning-b));
+    color:#FBF3E1;
+    position:relative;
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"✦";
+    position:absolute; top:14px; right:22px;
+    color:rgba(255,255,255,0.55);
+    font-size:14px;
+  }
+  header.hero::after{
+    content:"✦ ✦";
+    position:absolute; bottom:16px; left:20px;
+    color:rgba(255,255,255,0.4);
+    font-size:11px;
+    letter-spacing:6px;
+  }
+  header.hero h1{
+    font-family: Georgia, "Iowan Old Style", serif;
+    font-weight:600;
+    font-size:1.65rem;
+    margin:0 0 6px;
+    letter-spacing:0.3px;
+  }
+  header.hero p{
+    margin:0;
+    font-size:0.92rem;
+    color:#EFDFC4;
+    font-style:italic;
+  }
+
+  main{
+    max-width:520px;
+    margin:0 auto;
+    padding:0 14px;
+  }
+
+  section.moment{
+    margin-top:22px;
+    border-radius:16px;
+    overflow:hidden;
+    border:1px solid var(--paper-edge);
+    background:#FFFDF8;
+    box-shadow:0 2px 10px rgba(58,50,41,0.06);
+  }
+
+  .moment-header{
+    padding:16px 18px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:#fff;
+  }
+  .moment-header .icon{
+    font-size:1.5rem;
+    line-height:1;
+  }
+  .moment-header .txt h2{
+    margin:0;
+    font-family: Georgia, serif;
+    font-size:1.15rem;
+    font-weight:600;
+  }
+  .moment-header .txt span{
+    font-size:0.8rem;
+    opacity:0.85;
+  }
+
+  .moment.morning .moment-header{ background:linear-gradient(120deg, var(--morning-b), var(--morning-a)); color:#4A2E0E;}
+  .moment.dusk .moment-header{ background:linear-gradient(120deg, var(--dusk-b), var(--dusk-a)); color:#FBEDE6;}
+  .moment.night .moment-header{ background:linear-gradient(120deg, var(--night-b), var(--night-a)); color:#EAE3F5;}
+
+  .prayers{
+    padding:6px 6px 10px;
+  }
+
+  details{
+    border-bottom:1px solid var(--paper-edge);
+  }
+  details:last-child{ border-bottom:none; }
+
+  summary{
+    list-style:none;
+    padding:14px 12px;
+    font-family: Georgia, serif;
+    font-weight:600;
+    font-size:1.02rem;
+    color:var(--ink);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  summary::-webkit-details-marker{ display:none; }
+  summary::after{
+    content:"＋";
+    color:var(--gold);
+    font-size:1.1rem;
+    font-weight:400;
+    margin-left:10px;
+  }
+  details[open] summary::after{ content:"－"; }
+
+  .prayer-text{
+    padding:0 16px 18px 16px;
+    font-size:1.02rem;
+    color:var(--ink-soft);
+  }
+  .prayer-text p{
+    margin:0 0 10px;
+  }
+  .prayer-text .rubric{
+    font-style:italic;
+    font-size:0.86rem;
+    color:#9A8B78;
+    margin-bottom:8px;
+  }
+  .versicle{
+    display:flex;
+    gap:8px;
+    margin-bottom:4px;
+  }
+  .versicle b{ color:var(--gold); min-width:16px; }
+
+  .week-divider{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin:6px 12px 0;
+    padding:14px 6px 10px;
+    border-top:1px dashed var(--paper-edge);
+  }
+  .week-divider .icon{ font-size:1.25rem; }
+  .week-divider h3{
+    margin:0;
+    font-family: Georgia, serif;
+    font-size:0.98rem;
+    color:var(--ink);
+  }
+  .week-divider span{
+    font-size:0.78rem;
+    color:var(--ink-soft);
+  }
+
+  .week-tabs{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:6px;
+    padding:0 12px 4px;
+  }
+  .week-tab{
+    text-align:center;
+    padding:8px 2px;
+    border-radius:10px;
+    border:1px solid var(--paper-edge);
+    background:#FBF9F3;
+    color:var(--ink-soft);
+    font-size:0.78rem;
+    font-weight:600;
+    cursor:pointer;
+    user-select:none;
+  }
+  .week-tab.active{
+    background:linear-gradient(120deg, #6E7B5E, #A9B48C);
+    color:#fff;
+    border-color:transparent;
+  }
+  .week-panel{
+    display:none;
+    padding:8px 16px 20px;
+  }
+  .week-panel.active{ display:block; }
+  .week-panel h3{
+    font-family: Georgia, serif;
+    font-size:1.02rem;
+    margin:0 0 8px;
+    color:var(--ink);
+  }
+  .week-panel p{
+    margin:0;
+    color:var(--ink-soft);
+    font-size:1.02rem;
+  }
+
+  footer{
+    text-align:center;
+    padding:26px 20px 10px;
+    color:var(--ink-soft);
+    font-size:0.82rem;
+    font-style:italic;
+  }
+
+  @media (min-width:600px){
+    main{ padding:0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>Guia de Oração Diária</h1>
+  <p>Ao acordar · ao fim do dia · ao deitar</p>
+</header>
+
+<main>
+
+  <!-- AO ACORDAR -->
+  <section class="moment morning">
+    <div class="moment-header">
+      <span class="icon">☀️</span>
+      <div class="txt">
+        <h2>Ao Acordar</h2>
+        <span>Para começar o dia com Deus</span>
+      </div>
+    </div>
+    <div class="prayers">
+
+      <details open>
+        <summary>Sinal da Cruz</summary>
+        <div class="prayer-text">
+          <p>Em nome do Pai, e do Filho, e do Espírito Santo. Ámen.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Credo (Símbolo dos Apóstolos)</summary>
+        <div class="prayer-text">
+          <p>Creio em Deus Pai todo-poderoso, criador do Céu e da Terra;<br>
+          e em Jesus Cristo, seu único Filho, Nosso Senhor,<br>
+          que foi concebido pelo poder do Espírito Santo,<br>
+          nasceu da Virgem Maria,<br>
+          padeceu sob Pôncio Pilatos,<br>
+          foi crucificado, morto e sepultado,<br>
+          desceu à mansão dos mortos,<br>
+          ressuscitou ao terceiro dia,<br>
+          subiu aos Céus,<br>
+          está sentado à direita de Deus Pai todo-poderoso,<br>
+          donde há-de vir a julgar os vivos e os mortos.<br>
+          Creio no Espírito Santo,<br>
+          na santa Igreja Católica,<br>
+          na comunhão dos santos,<br>
+          na remissão dos pecados,<br>
+          na ressurreição da carne,<br>
+          na vida eterna.<br>
+          Ámen.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>A Armadura de Deus (Efésios 6, 10-18 — Bíblia Ave-Maria)</summary>
+        <div class="prayer-text">
+          <p><sup>10</sup> Finalmente, irmãos, fortalecei-vos no Senhor, pelo seu soberano poder.<br><br>
+          <sup>11</sup> Revesti-vos da armadura de Deus, para que possais resistir às ciladas do demônio.<br><br>
+          <sup>12</sup> Pois não é contra homens de carne e sangue que temos de lutar, mas contra os principados e potestades, contra os príncipes deste mundo tenebroso, contra as forças espirituais do mal (espalhadas) nos ares.<br><br>
+          <sup>13</sup> Tomai, portanto, a armadura de Deus, para que possais resistir nos dias maus e manter-vos inabaláveis no cumprimento do vosso dever.<br><br>
+          <sup>14</sup> Ficai alerta, à cintura cingidos com a verdade, o corpo vestido com a couraça da justiça,<br><br>
+          <sup>15</sup> e os pés calçados de prontidão para anunciar o Evangelho da paz.<br><br>
+          <sup>16</sup> Sobretudo, embraçai o escudo da fé, com que possais apagar todos os dardos inflamados do Maligno.<br><br>
+          <sup>17</sup> Tomai, enfim, o capacete da salvação e a espada do Espírito, isto é, a Palavra de Deus.<br><br>
+          <sup>18</sup> Intensificai as vossas invocações e súplicas. Orai em toda circunstância, pelo Espírito, no qual perseverai em intensa vigília de súplica por todos os cristãos.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Oferecimento do Dia</summary>
+        <div class="prayer-text">
+          <p>Ó meu Deus, em união com o Coração Imaculado de Maria, eu Vos ofereço as orações, obras e sacrifícios deste dia, para reparação dos pecados e pela salvação das almas. Ámen.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Pai Nosso</summary>
+        <div class="prayer-text">
+          <p>Pai Nosso, que estais nos Céus,<br>
+          santificado seja o Vosso nome,<br>
+          venha a nós o Vosso reino,<br>
+          seja feita a Vossa vontade,<br>
+          assim na terra como no Céu.<br>
+          O pão nosso de cada dia nos dai hoje,<br>
+          perdoai-nos as nossas ofensas,<br>
+          assim como nós perdoamos a quem nos tem ofendido,<br>
+          e não nos deixeis cair em tentação,<br>
+          mas livrai-nos do mal.<br>
+          Ámen.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Ave Maria</summary>
+        <div class="prayer-text">
+          <p>Ave Maria, cheia de graça, o Senhor é convosco,<br>
+          bendita sois Vós entre as mulheres<br>
+          e bendito é o fruto do vosso ventre, Jesus.<br>
+          Santa Maria, Mãe de Deus,<br>
+          rogai por nós, pecadores,<br>
+          agora e na hora da nossa morte.<br>
+          Ámen.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Anjo de Deus (Anjo da Guarda)</summary>
+        <div class="prayer-text">
+          <p>Anjo de Deus, que sois meu guarda,<br>
+          pois a bondade divina me confiou a vós,<br>
+          iluminai-me, guardai-me,<br>
+          regei-me e governai-me. Ámen.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Orações de Leão XIII (depois da Missa)</summary>
+        <div class="prayer-text">
+          <p class="rubric">Instituídas pelo Papa Leão XIII, para serem rezadas depois da Missa rezada</p>
+
+          <p><b>Oração</b><br>
+          Ó Deus, nosso refúgio e fortaleza, olhai propício para o povo que a Vós suplica; e, pela intercessão da gloriosa e imaculada sempre Virgem Maria, Mãe de Deus, de São José, seu esposo, dos vossos Apóstolos São Pedro e São Paulo e de todos os Santos, ouvi misericordiosa e benignamente as preces que Vos dirigimos pela conversão dos pecadores, pela liberdade e exaltação da Santa Igreja. Por Cristo Nosso Senhor. Ámen.</p>
+
+          <p style="margin-top:14px;"><b>Oração a São Miguel Arcanjo</b><br>
+          São Miguel Arcanjo, defendei-nos no combate. Sede o nosso amparo contra as maldades e ciladas do demónio. Que Deus vos exproble, instantemente o pedimos. E vós, príncipe da milícia celeste, pela virtude divina, precipitai no inferno a Satanás e a todos os espíritos malignos que andam pelo mundo para perder as almas. Ámen.</p>
+        </div>
+      </details>
+
+      <div class="week-divider">
+        <span class="icon">📅</span>
+        <div class="txt">
+          <h3>Oração da Semana</h3>
+          <span>Uma oração diferente em cada semana do mês</span>
+        </div>
+      </div>
+
+      <div class="week-tabs">
+        <div class="week-tab active" data-week="1">Sem. 1</div>
+        <div class="week-tab" data-week="2">Sem. 2</div>
+        <div class="week-tab" data-week="3">Sem. 3</div>
+        <div class="week-tab" data-week="4">Sem. 4</div>
+      </div>
+
+      <div class="week-panel active" data-week="1">
+        <h3>Alma de Cristo</h3>
+        <p>Alma de Cristo, santificai-me.<br>
+        Corpo de Cristo, salvai-me.<br>
+        Sangue de Cristo, inebriai-me.<br>
+        Água do lado de Cristo, lavai-me.<br>
+        Paixão de Cristo, confortai-me.<br>
+        Ó bom Jesus, ouvi-me.<br>
+        Dentro das vossas chagas, escondei-me.<br>
+        Não permitais que me separe de Vós.<br>
+        Do espírito maligno, defendei-me.<br>
+        Na hora da minha morte, chamai-me.<br>
+        E mandai-me ir para Vós,<br>
+        para que com os vossos Santos Vos louve,<br>
+        por todos os séculos dos séculos.<br>
+        Ámen.</p>
+      </div>
+
+      <div class="week-panel" data-week="2">
+        <h3>Actos de Fé, Esperança e Caridade · Eu Confesso</h3>
+        <p><b>Acto de Fé</b><br>
+        Meu Deus, eu creio firmemente todas as verdades que a Santa Igreja Católica crê e ensina, porque Vós, que sois a verdade infalível, as revelastes. Ámen.</p>
+        <p style="margin-top:14px;"><b>Acto de Esperança</b><br>
+        Meu Deus, confiado na Vossa bondade infinita e nas promessas de Jesus Cristo, meu Redentor, espero alcançar, pela minha vida, a graça e, depois da morte, a glória eterna. Ámen.</p>
+        <p style="margin-top:14px;"><b>Acto de Caridade</b><br>
+        Meu Deus, eu Vos amo sobre todas as coisas com todo o meu coração e amo o meu próximo como a mim mesmo, por amor de Vós. Ámen.</p>
+        <p style="margin-top:14px;"><b>Eu Confesso (Confiteor)</b><br>
+        Eu confesso a Deus todo-poderoso e a vós, irmãos, que pequei muitas vezes por pensamentos, palavras, actos e omissões, por minha culpa, minha tão grande culpa. Por isso peço à Virgem Maria sempre Virgem, aos Anjos, aos Santos e a vós, irmãos, que rogueis por mim a Deus, Nosso Senhor. Ámen.</p>
+      </div>
+
+      <div class="week-panel" data-week="3">
+        <h3>Oração a São Miguel Arcanjo</h3>
+        <p>São Miguel Arcanjo, defendei-nos no combate. Sede o nosso amparo contra as maldades e ciladas do demónio. Que Deus vos exproble, instantemente o pedimos. E vós, príncipe da milícia celeste, pela virtude divina, precipitai no inferno a Satanás e a todos os espíritos malignos que andam pelo mundo para perder as almas. Ámen.</p>
+      </div>
+
+      <div class="week-panel" data-week="4">
+        <h3>Memorare (Lembrai-vos)</h3>
+        <p>Lembrai-vos, ó piedosíssima Virgem Maria, que nunca se ouviu dizer que algum daqueles que têm recorrido à vossa protecção, implorando a vossa assistência e reclamando o vosso socorro, fosse por vós desamparado. Animado com esta confiança, a vós recorro, ó Mãe, Virgem das virgens; e, gemendo sob o peso dos meus pecados, me atrevo a comparecer ante vós. Não desprezeis, ó Mãe de Deus, as minhas súplicas; antes, escutai-as propício e alcançai-me o que vos peço. Ámen.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FIM DO DIA -->
+  <section class="moment dusk">
+    <div class="moment-header">
+      <span class="icon">🌇</span>
+      <div class="txt">
+        <h2>Fim do Dia</h2>
+        <span>Angelus e revisão do dia</span>
+      </div>
+    </div>
+    <div class="prayers">
+
+      <details open>
+        <summary>Angelus</summary>
+        <div class="prayer-text">
+          <div class="versicle"><b>V.</b><span>O Anjo do Senhor anunciou a Maria.</span></div>
+          <div class="versicle"><b>R.</b><span>E Ela concebeu do Espírito Santo.</span></div>
+          <p class="rubric">Ave Maria...</p>
+
+          <div class="versicle"><b>V.</b><span>Eis aqui a serva do Senhor.</span></div>
+          <div class="versicle"><b>R.</b><span>Faça-se em mim segundo a Vossa palavra.</span></div>
+          <p class="rubric">Ave Maria...</p>
+
+          <div class="versicle"><b>V.</b><span>E o Verbo Se fez carne.</span></div>
+          <div class="versicle"><b>R.</b><span>E habitou entre nós.</span></div>
+          <p class="rubric">Ave Maria...</p>
+
+          <div class="versicle"><b>V.</b><span>Rogai por nós, Santa Mãe de Deus.</span></div>
+          <div class="versicle"><b>R.</b><span>Para que sejamos dignos das promessas de Cristo.</span></div>
+
+          <p><b>Oremos:</b> Infundi, Senhor, ó Deus, as Vossas graças em nossas almas, para que nós, que pela anunciação do Anjo conhecemos a Encarnação de Jesus Cristo, Vosso Filho, cheguemos, pela Sua Paixão e Cruz, à glória da Ressurreição. Pelo mesmo Cristo Senhor Nosso. Ámen.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Meditação do Dia (Santo Afonso de Ligório)</summary>
+        <div class="prayer-text">
+          <p class="rubric" id="med-season">—</p>
+          <p>O texto original de Santo Afonso para hoje, segundo o calendário litúrgico tradicional:</p>
+          <p><a id="med-link" href="https://meditatione.online/pt/books/afonso-todo-dia" target="_blank" rel="noopener"
+             style="display:inline-block; margin-top:6px; padding:10px 16px; background:var(--gold); color:#fff; border-radius:10px; text-decoration:none; font-weight:600;">
+             Ler a meditação de hoje →
+          </a></p>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <!-- AO DEITAR -->
+  <section class="moment night">
+    <div class="moment-header">
+      <span class="icon">🌙</span>
+      <div class="txt">
+        <h2>Ao Deitar</h2>
+        <span>Entregar a noite a Deus</span>
+      </div>
+    </div>
+    <div class="prayers">
+
+      <details open>
+        <summary>Exame de Consciência</summary>
+        <div class="prayer-text">
+          <p class="rubric">Em silêncio, recordar o dia e perguntar:</p>
+          <p>— Por que momentos boas devo agradecer a Deus hoje?<br>
+          — Em que faltei à caridade, à verdade ou à justiça?<br>
+          — A quem devo pedir perdão ou perdoar?</p>
+          <p>Termina-se com um breve acto de acção de graças e o propósito de corrigir amanhã o que hoje correu menos bem.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Eu Confesso (Ato de Confissão)</summary>
+        <div class="prayer-text">
+          <p>Eu confesso a Deus todo-poderoso e a vós, irmãos, que pequei muitas vezes por pensamentos, palavras, actos e omissões, por minha culpa, minha tão grande culpa. Por isso peço à Virgem Maria sempre Virgem, aos Anjos, aos Santos e a vós, irmãos, que rogueis por mim a Deus, Nosso Senhor. Ámen.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Acto de Contrição</summary>
+        <div class="prayer-text">
+          <p>Meu Deus, eu me arrependo de todo o coração de Vos ter ofendido, porque sois infinitamente bom e o pecado Vos desagrada. Firmemente proponho, com a ajuda da Vossa graça, não mais Vos ofender e emendar-me de meus pecados. Ámen.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Anjo da Guarda</summary>
+        <div class="prayer-text">
+          <p>Anjo de Deus, que sois meu guarda, pois a bondade divina me confiou a vós, iluminai-me, guardai-me, regei-me e governai-me. Ámen.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Salve Rainha</summary>
+        <div class="prayer-text">
+          <p>Salve, Rainha, Mãe de misericórdia,<br>
+          vida, doçura e esperança nossa, salve.<br>
+          A vós bradamos, os degredados filhos de Eva.<br>
+          A vós suspiramos, gemendo e chorando<br>
+          neste vale de lágrimas.<br>
+          Eia, pois, advogada nossa,<br>
+          esses vossos olhos misericordiosos a nós volvei.<br>
+          E depois deste desterro, mostrai-nos Jesus,<br>
+          bendito fruto do vosso ventre.<br>
+          Ó clemente, ó piedosa, ó doce sempre Virgem Maria.<br>
+          Ámen.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Sinal da Cruz</summary>
+        <div class="prayer-text">
+          <p>Em nome do Pai, e do Filho, e do Espírito Santo. Ámen.</p>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+
+
+</main>
+
+<footer>
+  Toca no título de cada oração para abrir ou fechar.
+</footer>
+
+<script>
+  document.querySelectorAll('.week-tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      var week = tab.getAttribute('data-week');
+      document.querySelectorAll('.week-tab').forEach(function(t){ t.classList.remove('active'); });
+      document.querySelectorAll('.week-panel').forEach(function(p){ p.classList.remove('active'); });
+      tab.classList.add('active');
+      document.querySelector('.week-panel[data-week="' + week + '"]').classList.add('active');
+    });
+  });
+
+  function addDays(date, n){
+    var d = new Date(date);
+    d.setDate(d.getDate() + n);
+    return d;
+  }
+  function stripTime(d){
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+  function diffDays(a, b){
+    return Math.round((stripTime(a) - stripTime(b)) / 86400000);
+  }
+
+  // Algoritmo de Meeus/Jones/Butcher para a Páscoa (calendário gregoriano)
+  function getEaster(year){
+    var f = Math.floor;
+    var G = year % 19;
+    var C = f(year / 100);
+    var H = (C - f(C / 4) - f((8 * C + 13) / 25) + 19 * G + 15) % 30;
+    var I = H - f(H / 28) * (1 - f(29 / (H + 1)) * f((21 - G) / 11));
+    var J = (year + f(year / 4) + I + 2 - C + f(C / 4)) % 7;
+    var L = I - J;
+    var month = 3 + f((L + 40) / 44);
+    var day = L + 28 - 31 * f(month / 4);
+    return new Date(year, month - 1, day);
+  }
+
+  // Domingo mais próximo de 30 de novembro = 1º Domingo do Advento
+  function getAdvent1(year){
+    var nov30 = new Date(year, 10, 30);
+    var dow = nov30.getDay();
+    if(dow === 0) return nov30;
+    var toNext = 7 - dow;
+    var toPrev = dow;
+    return toNext < toPrev ? addDays(nov30, toNext) : addDays(nov30, -toPrev);
+  }
+
+  function getSeason(today){
+    var Y = today.getFullYear();
+    var easter = getEaster(Y);
+    var septuagesima = addDays(easter, -63);
+    var ashWednesday = addDays(easter, -46);
+    var palmSunday = addDays(easter, -7);
+    var pentecost = addDays(easter, 49);
+    var advent1 = getAdvent1(Y);
+    var epiphany = new Date(Y, 0, 6);
+    var christmas = new Date(Y, 11, 25);
+
+    if(today.getMonth() === 0 && today.getDate() <= 5){
+      return {nome:"Tempo do Natal", info:"Oitava do Natal"};
+    }
+    if(diffDays(today, epiphany) === 0){
+      return {nome:"Epifania do Senhor", info:"6 de janeiro"};
+    }
+    if(today > epiphany && today < septuagesima){
+      var w1 = Math.floor(diffDays(today, epiphany) / 7) + 1;
+      return {nome:"Tempo depois da Epifania", info:w1 + "ª semana depois da Epifania"};
+    }
+    if(today >= septuagesima && today < ashWednesday){
+      var nomes = ["Septuagésima","Sexagésima","Quinquagésima"];
+      var wi = Math.floor(diffDays(today, septuagesima) / 7);
+      return {nome: nomes[Math.min(wi, 2)], info:"Preparação para a Quaresma"};
+    }
+    if(today >= ashWednesday && today < palmSunday){
+      var w2 = Math.floor(diffDays(today, ashWednesday) / 7) + 1;
+      return {nome:"Quaresma", info: w2 + "ª semana da Quaresma"};
+    }
+    if(today >= palmSunday && today < easter){
+      return {nome:"Semana Santa", info:"Paixão do Senhor"};
+    }
+    if(today >= easter && today < pentecost){
+      var w3 = Math.floor(diffDays(today, easter) / 7) + 1;
+      return {nome:"Tempo Pascal", info: w3 + "ª semana depois da Páscoa"};
+    }
+    if(today >= pentecost && today < advent1){
+      var w4 = Math.floor(diffDays(today, pentecost) / 7) + 1;
+      return {nome:"Tempo depois de Pentecostes", info: w4 + "ª semana depois de Pentecostes"};
+    }
+    if(today >= advent1 && today < christmas){
+      var w5 = Math.floor(diffDays(today, advent1) / 7) + 1;
+      return {nome:"Advento", info: Math.min(w5,4) + "ª semana do Advento"};
+    }
+    return {nome:"Tempo do Natal", info:"Oitava do Natal"};
+  }
+
+  (function(){
+    var hoje = stripTime(new Date());
+    var season = getSeason(hoje);
+
+    var yyyy = hoje.getFullYear();
+    var mm = String(hoje.getMonth() + 1).padStart(2, '0');
+    var dd = String(hoje.getDate()).padStart(2, '0');
+    var dataStr = yyyy + '-' + mm + '-' + dd;
+
+    var seasonEl = document.getElementById('med-season');
+    var linkEl = document.getElementById('med-link');
+    if(seasonEl) seasonEl.textContent = season.nome + " — " + season.info;
+    if(linkEl) linkEl.href = "https://meditatione.online/pt/books/afonso-todo-dia?date=" + dataStr;
+  })();
+</script>
+</body>
+</html>
